@@ -1396,7 +1396,7 @@ const payload={
 course_id,question,option_a:a,option_b:b,option_c:c,option_d:d,
 is_published:true
 };
-payload[answerKey]=correct;
+  payload[answerKey]=["A","B","C","D"][correct];
 payload[explanationKey]=explanation;
 const {error}=await sb.from("stcw_mcqs").insert(payload);
 if(error)throw error;
