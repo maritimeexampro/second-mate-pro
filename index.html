@@ -460,7 +460,7 @@ Merchant Navy Examination Preparation
 <h3>Admin Dashboard</h3>
 
 <div class="card">
-<h3>Upload Books / Notes PDF</h3>
+<h3>Upload Books / Notes / Previous Year Papers PDF</h3>
 <label>Type</label>
 <select id="uploadType">
 <option>Books</option>
@@ -480,7 +480,11 @@ Merchant Navy Examination Preparation
 <div class="card">
 <h3>Manage PDFs</h3>
 <label>Type</label>
-<select id="manageType" onchange="loadAdminPDFs()"><option>Books</option><option>Notes</option></select>
+<select id="manageType" onchange="loadAdminPDFs()">
+<option>Books</option>
+<option>Notes</option>
+<option>Previous Year Question Papers</option>
+</select>
 <label>Subject</label>
 <select id="manageSubject" onchange="loadAdminPDFs()"></select>
 <div id="adminPDFList"></div>
