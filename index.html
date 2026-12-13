@@ -1379,7 +1379,7 @@ const c=document.getElementById("mcqC").value.trim();
 const d=document.getElementById("mcqD").value.trim();
 const correct=Number(document.getElementById("mcqCorrect").value);
 const explanation=document.getElementById("mcqExplanationAdmin").value.trim();
-if(!course_id||!question||!a||!b||!c||!d){alert("Fill course, question and all four options.");return;}
+if(!course_id||!question||!a||!b){alert("Fill course, question and options A and B.");return;}
 
 /* Existing MCQ table uses option_a, option_b, option_c and related fields.
    The answer column is detected from an existing row where possible. */
