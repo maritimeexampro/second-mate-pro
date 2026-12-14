@@ -1799,5 +1799,90 @@ target="_blank" rel="noopener noreferrer">
 
 </section>
 
+<style>
+/* Maritime Exam Pro Hamburger Menu */
+.mep-menu-btn {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 99999;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 8px;
+  background: #123b63;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.mep-menu-panel {
+  display: none;
+  position: fixed;
+  top: 68px;
+  right: 15px;
+  width: 250px;
+  max-height: 75vh;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+  z-index: 99998;
+}
+
+.mep-menu-panel.open {
+  display: block;
+}
+
+.mep-menu-panel a {
+  display: block;
+  padding: 14px 16px;
+  color: #123b63;
+  text-decoration: none;
+  border-bottom: 1px solid #eee;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.mep-menu-panel a:hover {
+  background: #f1f5f9;
+}
+</style>
+
+<button class="mep-menu-btn" id="mepMenuBtn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mepMenuPanel">
+  ☰
+</button>
+
+<nav class="mep-menu-panel" id="mepMenuPanel"
+     aria-label="Main navigation">
+  <a href="merchant-navy.html">Merchant Navy</a>
+</nav>
+
+<script>
+(function () {
+  const btn = document.getElementById("mepMenuBtn");
+  const panel = document.getElementById("mepMenuPanel");
+
+  btn.addEventListener("click", function () {
+    const isOpen = panel.classList.toggle("open");
+    btn.setAttribute("aria-expanded", isOpen);
+    btn.innerHTML = isOpen ? "×" : "☰";
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!btn.contains(event.target) &&
+        !panel.contains(event.target)) {
+      panel.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+      btn.innerHTML = "☰";
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
