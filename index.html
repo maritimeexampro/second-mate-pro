@@ -1799,5 +1799,59 @@ target="_blank" rel="noopener noreferrer">
 
 </section>
 
+<!-- MERCHANT NAVY FOLDER -->
+<section id="merchantNavySection" style="padding:20px; max-width:1100px; margin:20px auto;">
+  <h2 style="margin-bottom:8px;">⚓ Merchant Navy</h2>
+  <p style="color:#777; margin-bottom:18px;">
+    Complete Merchant Navy information, career guidance and study resources.
+  </p>
+
+  <div id="merchantNavyPages" style="
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+  "></div>
+</section>
+
+<script>
+const merchantNavyPages = [
+  ["Merchant Navy Complete Guide","Complete guide to Merchant Navy in India.","merchant-navy.html"],
+  ["Merchant Navy Salary","Salary of Merchant Navy officers and ranks.","merchant-navy-ranks-salary.html"],
+  ["How to Join Merchant Navy","Eligibility, admission and joining process.","how-to-join-merchant-navy.html"],
+  ["Merchant Navy Courses","DNS, B.Sc Nautical Science and GP Rating courses.","merchant-navy-courses.html"],
+  ["Merchant Navy Jobs","Jobs, vacancies and career opportunities.","merchant-navy-jobs.html"],
+  ["Merchant Navy Eligibility","Age limit, education and medical requirements.","merchant-navy-eligibility.html"],
+  ["Merchant Navy Exams","IMU-CET and Merchant Navy examination details.","merchant-navy-exam.html"],
+  ["Merchant Navy Life at Sea","Life on ships, duties and working conditions.","merchant-navy-life-at-sea.html"],
+  ["Merchant Navy Documents","Certificates and documents required.","merchant-navy-documents.html"],
+  ["Merchant Navy FAQs","Frequently asked questions about Merchant Navy.","merchant-navy-faqs.html"]
+];
+
+document.getElementById("merchantNavyPages").innerHTML =
+merchantNavyPages.map((page,index)=>`
+  <a href="${page[2]}" style="
+    display:block;
+    padding:18px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    text-decoration:none;
+    color:inherit;
+    background:var(--card-bg, #fff);
+  ">
+    <h3 style="font-size:16px;margin:0 0 9px;">
+      ${index+1}. ${page[0]}
+    </h3>
+    <p style="font-size:13px;color:#777;margin:0;">
+      ${page[1]}
+    </p>
+    <span style="display:block;margin-top:12px;color:#2563eb;font-size:13px;">
+      Read More →
+    </span>
+  </a>
+`).join("");
+</script>
+<!-- END MERCHANT NAVY FOLDER -->
+</body>
+
 </body>
 </html>
