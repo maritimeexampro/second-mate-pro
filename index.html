@@ -792,35 +792,100 @@ if(currentPDFRender){currentPDFRender.cancel();currentPDFRender=null;}
 currentPDF=null;show(pdfReturnPage);
 }
 
+
 async function renderPDFPage(){
-if(!currentPDF)return;
-if(currentPDFRender){currentPDFRender.cancel();currentPDFRender=null;}
-const page=await currentPDF.getPage(currentPDFPage);
-const container=document.getElementById("pdfCanvasContainer");
-const canvas=document.getElementById("pdfCanvas");
-const context=canvas.getContext("2d");
-const availableWidth=Math.max(250,container.clientWidth-20);
-const baseViewport=page.getViewport({scale:1});
-const fitScale=Math.min(availableWidth/baseViewport.width,1.5);
-const viewport=page.getViewport({scale:fitScale*currentPDFScale});
-const outputScale=window.devicePixelRatio||1;
-canvas.width=Math.floor(viewport.width*outputScale);
-canvas.height=Math.floor(viewport.height*outputScale);
-canvas.style.width=viewport.width+"px";
-canvas.style.height=viewport.height+"px";
-document.getElementById("pdfPageInfo").innerText="Page "+currentPDFPage+" / "+currentPDF.numPages;
-currentPDFRender=page.render({
-canvasContext:context,viewport,
-transform:outputScale!==1?[outputScale,0,0,outputScale,0,0]:null
-});
-try{await currentPDFRender.promise;}
-catch(e){if(e.name!=="RenderingCancelledException")throw e;}
-currentPDFRender=null;
+  if(!currentPDF) return;
+
+  if(currentPDFRender){
+    currentPDFRender.cancel();
+    currentPDFRender=null;
+  }
+
+  const container=document.getElementById("pdfCanvasContainer");
+  const version=(container._renderVersion||0)+1;
+  container._renderVersion=version;
+
+  const oldScroll=window.scrollY;
+  container.innerHTML="";
+  container.style.overflowX="auto";
+
+  document.getElementById("pdfPageInfo").innerText=
+    "All "+currentPDF.numPages+" Pages";
+
+  const loadingMessage=document.getElementById("pdfLoading");
+  if(loadingMessage) loadingMessage.style.display="none";
+
+  for(let i=1;i<=currentPDF.numPages;i++){
+
+    if(container._renderVersion!==version) return;
+
+    const page=await currentPDF.getPage(i);
+
+    const baseViewport=page.getViewport({scale:1});
+    const availableWidth=Math.max(250,container.clientWidth-24);
+    const fitScale=Math.min(1,availableWidth/baseViewport.width);
+    const viewport=page.getViewport({
+      scale:fitScale*currentPDFScale
+    });
+
+    const outputScale=Math.min(window.devicePixelRatio||1,1.5);
+
+    const wrapper=document.createElement("div");
+    wrapper.style.cssText=
+      "padding:12px;margin:12px auto;background:white;width:max-content;max-width:100%;box-shadow:0 2px 8px #999;";
+
+    const canvas=document.createElement("canvas");
+    canvas.id="pdf-page-"+i;
+    canvas.width=Math.floor(viewport.width*outputScale);
+    canvas.height=Math.floor(viewport.height*outputScale);
+    canvas.style.width=viewport.width+"px";
+    canvas.style.height=viewport.height+"px";
+    canvas.style.display="block";
+
+    wrapper.appendChild(canvas);
+    container.appendChild(wrapper);
+
+    const task=page.render({
+      canvasContext:canvas.getContext("2d"),
+      viewport:viewport,
+      transform:outputScale!==1?
+        [outputScale,0,0,outputScale,0,0]:null
+    });
+
+    currentPDFRender=task;
+
+    try{
+      await task.promise;
+    }catch(e){
+      if(e.name==="RenderingCancelledException") return;
+      throw e;
+    }
+  }
+
+  currentPDFRender=null;
+  window.scrollTo(0,oldScroll);
 }
 
-function nextPDFPage(){if(currentPDF&&currentPDFPage<currentPDF.numPages){currentPDFPage++;renderPDFPage();}}
-function previousPDFPage(){if(currentPDF&&currentPDFPage>1){currentPDFPage--;renderPDFPage();}}
-function zoomPDF(change){if(!currentPDF)return;currentPDFScale=Math.max(.5,Math.min(3,currentPDFScale+change));renderPDFPage();}
+function nextPDFPage(){
+  if(!currentPDF)return;
+  currentPDFPage=Math.min(currentPDFPage+1,currentPDF.numPages);
+  document.getElementById("pdf-page-"+currentPDFPage)
+    ?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function previousPDFPage(){
+  if(!currentPDF)return;
+  currentPDFPage=Math.max(1,currentPDFPage-1);
+  document.getElementById("pdf-page-"+currentPDFPage)
+    ?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function zoomPDF(change){
+  if(!currentPDF)return;
+  currentPDFScale=Math.max(.5,Math.min(3,currentPDFScale+change));
+  renderPDFPage();
+}
+
 
 /* STCW COURSES */
 
