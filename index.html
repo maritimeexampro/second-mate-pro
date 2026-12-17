@@ -1195,7 +1195,7 @@ async function replacePDF(id){
 const picker=document.createElement("input");picker.type="file";picker.accept="application/pdf";
 picker.onchange=async()=>{
 const file=picker.files[0];if(!file)return;
-if(file.type!=="application/pdf"||file.size>20*1024*1024){alert("PDF only, max 20 MB.");return;}
+if(file.type!=="application/pdf" || file.size>50*1024*1024){alert("PDF only, max 50 MB.");return;}
 const {data,error}=await sb.from("study_materials").select("*").eq("id",id).single();
 if(error){alert(error.message);return;}
 const {error:upError}=await sb.storage.from(BUCKET).update(data.storage_path,file,{contentType:"application/pdf",upsert:true});
