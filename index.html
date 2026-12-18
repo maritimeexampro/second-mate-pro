@@ -747,6 +747,27 @@ document.getElementById("subjectTitle").innerText=selectedSubject;
 show("subjectPage");
 }
 
+function openF1Folder(folder){
+
+document.getElementById("folderTitle").innerText=folder;
+
+document.getElementById("folderDescription").innerText=
+"Select Notes to view PDF files.";
+
+document.getElementById("folderContent").innerHTML=`
+<button onclick="openF1Notes('${folder}')">
+📖 Notes
+</button>
+`;
+
+show("folderPage");
+}
+
+function openF1Notes(folder){
+selectedSubject=folder;
+openMaterials("Notes");
+}
+
 /* BOOKS AND NOTES */
 
 async function openMaterials(type){
