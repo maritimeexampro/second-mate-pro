@@ -728,6 +728,17 @@ document.getElementById("subjects").innerHTML=subjects.map((s,i)=>`
 ["uploadSubject","manageSubject","mockUploadSubject"].forEach(id=>{
 document.getElementById(id).innerHTML=subjects.map(s=>`<option>${esc(s)}</option>`).join("");
 });
+  
+["F1","F2","F3"].forEach(folder=>{
+document.getElementById("uploadSubject").add(
+new Option(folder,folder)
+);
+
+document.getElementById("manageSubject").add(
+new Option(folder,folder)
+);
+});
+
 document.getElementById("mockManageSubject").innerHTML=
 '<option value="All">All Subjects</option>'+subjects.map(s=>`<option>${esc(s)}</option>`).join("");
 
